@@ -791,7 +791,8 @@
 
       const list = document.getElementById('my-events-list');
       list.innerHTML = events.map((ue, i) => `
-        <button onclick="enterEvent(${ue.event_id})"
+        <div role="button" tabindex="0" onclick="enterEvent(${ue.event_id})"
+          onkeydown="if(event.key==='Enter')enterEvent(${ue.event_id})"
           style="width:100%;display:flex;align-items:center;gap:.875rem;background:#141414;border:1.5px solid #252525;border-radius:.9rem;padding:.85rem 1rem;cursor:pointer;font-family:inherit;text-align:right;transition:border-color .2s;animation:fadeUp .4s ease-out ${i*0.07}s both;"
           onmouseover="this.style.borderColor='#FF3300'"
           onmouseout="this.style.borderColor='#252525'">
@@ -804,8 +805,14 @@
             <p style="font-size:.9rem;font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(ue.event.name)}</p>
             ${ue.event.date ? `<p style="font-size:.72rem;color:#64748b;margin-top:.1rem;">${escHtml(ue.event.date)}</p>` : ''}
           </div>
+          <button onclick="event.stopPropagation(); leaveEvent(${ue.event_id})" title="הסר את האירוע מהרשימה שלי"
+            style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;background:none;border:1px solid transparent;border-radius:.5rem;color:#475569;cursor:pointer;transition:color .2s,border-color .2s,background .2s;"
+            onmouseover="this.style.color='#fb7185';this.style.borderColor='rgba(244,63,94,.3)';this.style.background='rgba(244,63,94,.08)'"
+            onmouseout="this.style.color='#475569';this.style.borderColor='transparent';this.style.background='none'">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-        </button>`).join('');
+        </div>`).join('');
 
       prefillUploadStep(me);
       show('my-events');
@@ -818,6 +825,20 @@
     function enterEvent(eventId) {
       sessionStorage.setItem('eventId', eventId);
       window.location.href = '/board';
+    }
+
+    async function leaveEvent(eventId) {
+      if (!confirm('להסיר את האירוע מהרשימה שלך? כדי לחזור אליו תצטרך לאמת כרטיס מחדש.')) return;
+      try {
+        const res = await fetch(`/api/me/events/${eventId}`, { method: 'DELETE' });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || 'הסרת האירוע נכשלה.');
+        }
+        await handleAttendeeClick();
+      } catch (err) {
+        alert(err.message);
+      }
     }
 
     async function addNewEvent() {
