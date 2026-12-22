@@ -834,7 +834,13 @@
     async function handleAttendeeClick() {
       try {
         const meRes = await fetch('/api/me');
-        if (!meRes.ok) { show('user-login'); return; }
+        if (!meRes.ok) {
+          // Overwrite any stale 'organizer' intent left by an abandoned
+          // producer login, or the OAuth return would route to the producer flow.
+          sessionStorage.setItem('intent', 'attendee');
+          show('user-login');
+          return;
+        }
         const me = await meRes.json();
 
         const evRes = await fetch('/api/me/events');
@@ -848,6 +854,7 @@
           show('user-upload');
         }
       } catch {
+        sessionStorage.setItem('intent', 'attendee');
         show('user-login');
       }
     }
