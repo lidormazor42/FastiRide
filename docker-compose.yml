@@ -1,10 +1,13 @@
 version: "3.9"
 
 services:
+  # restart: unless-stopped on every service — after a Docker Desktop / WSL
+  # restart the stack comes back on its own instead of staying Exited.
 
   db:
     image: postgres:16-alpine
     container_name: fastiride-db
+    restart: unless-stopped
     environment:
       POSTGRES_USER: fastiride
       POSTGRES_PASSWORD: fastiride
@@ -22,6 +25,7 @@ services:
   redis:
     image: redis:7-alpine
     container_name: fastiride-redis
+    restart: unless-stopped
     networks:
       - fastiride-net
     healthcheck:
@@ -33,6 +37,7 @@ services:
   backend:
     build: ./backend
     container_name: fastiride-backend
+    restart: unless-stopped
     env_file:
       - .env
     environment:
@@ -46,7 +51,8 @@ services:
     volumes:
       # Local dev only — lets boto3 use your host AWS credentials for
       # Rekognition. In EKS this is replaced by IRSA (no keys at all).
-      - ~/.aws:/root/.aws:ro
+      # Mounted into appuser's home, not /root — the image runs as non-root.
+      - ~/.aws:/home/appuser/.aws:ro
     depends_on:
       db:
         condition: service_healthy
@@ -64,6 +70,7 @@ services:
   frontend:
     build: ./frontend
     container_name: fastiride-frontend
+    restart: unless-stopped
     ports:
       - "80:8080" # nginx listens on 8080 inside the container (unprivileged port, see nginx.conf)
     volumes:

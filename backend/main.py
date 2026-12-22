@@ -240,6 +240,43 @@ def get_my_events(session: str = Cookie(default=None), db: Session = Depends(get
     return user.validated_events
 
 
+@app.delete("/api/me/events/{event_id}")
+def leave_event(
+    event_id: int,
+    db: Session = Depends(get_db),
+    session: str = Cookie(default=None),
+):
+    """Removes the event from this user's list (drops their ticket access) —
+    never the event itself, which belongs to its producer."""
+    user = _get_user_from_cookie(session, db)
+    if not user:
+        raise HTTPException(status_code=401, detail="לא מחובר")
+    ue = db.query(models.UserEvent).filter(
+        models.UserEvent.user_id == user.id,
+        models.UserEvent.event_id == event_id,
+    ).first()
+    if not ue:
+        raise HTTPException(status_code=404, detail="האירוע לא נמצא ברשימה שלך")
+    # Same rule as delete_event: losing access would strand rides/passengers
+    # this user is still part of, so they have to cancel those first.
+    has_rides = db.query(models.Ride).filter(
+        models.Ride.event_id == event_id,
+        models.Ride.driver_email == user.email,
+    ).count()
+    has_requests = db.query(models.RideRequest).join(models.Ride).filter(
+        models.Ride.event_id == event_id,
+        models.RideRequest.passenger_email == user.email,
+    ).count()
+    if has_rides or has_requests:
+        raise HTTPException(
+            status_code=400,
+            detail="יש לך נסיעות או בקשות הצטרפות פעילות באירוע — יש לבטל אותן קודם",
+        )
+    db.delete(ue)
+    db.commit()
+    return {"ok": True}
+
+
 @app.post("/api/auth/logout")
 def logout(response: Response):
     response.delete_cookie("session")

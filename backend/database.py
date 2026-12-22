@@ -1,5 +1,5 @@
 import os
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, declarative_base
 from sqlalchemy.pool import StaticPool
 
@@ -11,6 +11,12 @@ if DATABASE_URL.startswith("sqlite"):
     engine = create_engine(
         DATABASE_URL, connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
+
+    # SQLite ignores foreign keys unless asked — without this the test suite
+    # passed delete paths that 500 on Postgres's FK constraints.
+    @event.listens_for(engine, "connect")
+    def _sqlite_fk_on(dbapi_conn, _):
+        dbapi_conn.execute("PRAGMA foreign_keys=ON")
 else:
     # pool_pre_ping: transparently replaces pooled connections that RDS (or a
     # network blip) silently dropped — without it, the first request after an

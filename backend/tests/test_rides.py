@@ -1,3 +1,4 @@
+import models
 from tests.conftest import make_user, login, make_event, make_ride, grant_event_access
 
 
@@ -196,3 +197,18 @@ def test_get_rides_hides_driver_email_and_flags_own_rides(client, db):
 
     login(client, driver)
     assert client.get(f"/api/rides?event_id={event.id}").json()[0]["is_mine"] is True
+
+
+def test_driver_can_delete_ride_with_chat_history(client, db):
+    """Regression: once anyone opened the ride's chat, chat_reads/chat_messages
+    rows referenced it and the driver's delete 500'd on the FK."""
+    driver = make_user(db, email="driver@example.com")
+    event = make_event(db)
+    grant_event_access(db, driver, event.id)
+    ride = make_ride(db, event.id, driver_email=driver.email)
+    db.add(models.ChatMessage(ride_id=ride.id, sender_name="D", sender_email=driver.email, text="hi"))
+    db.commit()
+
+    login(client, driver)
+    assert client.post(f"/api/rides/{ride.id}/chat/read").status_code == 200
+    assert client.delete(f"/api/rides/{ride.id}").status_code == 200

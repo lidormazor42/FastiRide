@@ -159,3 +159,14 @@ def test_cannot_delete_event_with_active_rides(client, db):
     login(client, owner)
     res = client.delete(f"/api/events/{event.id}")
     assert res.status_code == 400
+
+
+def test_owner_can_delete_event_they_have_access_to(client, db):
+    """Regression: creating an event grants the creator a user_events row,
+    and that row used to block the delete with an FK violation (500)."""
+    owner = make_user(db)
+    login(client, owner)
+    event_id = client.post("/api/events", json={"name": "Fest", "date": _future_date(), "owner_phone": "0501234567"}).json()["id"]
+
+    assert client.delete(f"/api/events/{event_id}").status_code == 200
+    assert client.get("/api/me/events").json() == []

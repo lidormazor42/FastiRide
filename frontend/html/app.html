@@ -513,12 +513,20 @@
             <p style="font-size:.75rem;color:#475569;margin-top:.1rem;">האירועים שאתה מפיק</p>
           </div>
         </div>
-        <button onclick="handleLogoutIndex()"
-          style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:#475569;background:none;border:none;cursor:pointer;font-family:inherit;padding:.3rem .6rem;border-radius:.5rem;transition:color .2s;"
-          onmouseover="this.style.color='#fb7185'" onmouseout="this.style.color='#475569'">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          התנתק
-        </button>
+        <div style="display:flex;align-items:center;gap:.25rem;">
+          <button onclick="show('landing')" title="חזרה לעמוד הראשי"
+            style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:#475569;background:none;border:none;cursor:pointer;font-family:inherit;padding:.3rem .6rem;border-radius:.5rem;transition:color .2s;"
+            onmouseover="this.style.color='#FF3300'" onmouseout="this.style.color='#475569'">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            ראשי
+          </button>
+          <button onclick="handleLogoutIndex()"
+            style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:#475569;background:none;border:none;cursor:pointer;font-family:inherit;padding:.3rem .6rem;border-radius:.5rem;transition:color .2s;"
+            onmouseover="this.style.color='#fb7185'" onmouseout="this.style.color='#475569'">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            התנתק
+          </button>
+        </div>
       </div>
 
       <div id="org-events-list" style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1rem;"></div>
@@ -582,12 +590,20 @@
             <p style="font-size:.75rem;color:#475569;margin-top:.1rem;">בחר אירוע או הוסף חדש</p>
           </div>
         </div>
-        <button onclick="handleLogoutIndex()"
-          style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:#475569;background:none;border:none;cursor:pointer;font-family:inherit;padding:.3rem .6rem;border-radius:.5rem;transition:color .2s;"
-          onmouseover="this.style.color='#fb7185'" onmouseout="this.style.color='#475569'">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          התנתק
-        </button>
+        <div style="display:flex;align-items:center;gap:.25rem;">
+          <button onclick="show('landing')" title="חזרה לעמוד הראשי"
+            style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:#475569;background:none;border:none;cursor:pointer;font-family:inherit;padding:.3rem .6rem;border-radius:.5rem;transition:color .2s;"
+            onmouseover="this.style.color='#FF3300'" onmouseout="this.style.color='#475569'">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            ראשי
+          </button>
+          <button onclick="handleLogoutIndex()"
+            style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:#475569;background:none;border:none;cursor:pointer;font-family:inherit;padding:.3rem .6rem;border-radius:.5rem;transition:color .2s;"
+            onmouseover="this.style.color='#fb7185'" onmouseout="this.style.color='#475569'">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            התנתק
+          </button>
+        </div>
       </div>
 
       <div style="margin-bottom:1rem;">
@@ -659,7 +675,7 @@
          STEP 5 — Ticket upload
     ══════════════════════════════════════════ -->
     <div data-step="user-upload" style="display:none;">
-      <button onclick="show('user-login')"
+      <button onclick="show(_uploadOrigin)"
         style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:#475569;background:none;border:none;cursor:pointer;font-family:inherit;margin-bottom:2rem;padding:0;transition:color .2s;"
         onmouseover="this.style.color='#FF6655'" onmouseout="this.style.color='#475569'">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -775,7 +791,8 @@
 
       const list = document.getElementById('my-events-list');
       list.innerHTML = events.map((ue, i) => `
-        <button onclick="enterEvent(${ue.event_id})"
+        <div role="button" tabindex="0" onclick="enterEvent(${ue.event_id})"
+          onkeydown="if(event.key==='Enter')enterEvent(${ue.event_id})"
           style="width:100%;display:flex;align-items:center;gap:.875rem;background:#141414;border:1.5px solid #252525;border-radius:.9rem;padding:.85rem 1rem;cursor:pointer;font-family:inherit;text-align:right;transition:border-color .2s;animation:fadeUp .4s ease-out ${i*0.07}s both;"
           onmouseover="this.style.borderColor='#FF3300'"
           onmouseout="this.style.borderColor='#252525'">
@@ -788,8 +805,14 @@
             <p style="font-size:.9rem;font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(ue.event.name)}</p>
             ${ue.event.date ? `<p style="font-size:.72rem;color:#64748b;margin-top:.1rem;">${escHtml(ue.event.date)}</p>` : ''}
           </div>
+          <button onclick="event.stopPropagation(); leaveEvent(${ue.event_id})" title="הסר את האירוע מהרשימה שלי"
+            style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;background:none;border:1px solid transparent;border-radius:.5rem;color:#475569;cursor:pointer;transition:color .2s,border-color .2s,background .2s;"
+            onmouseover="this.style.color='#fb7185';this.style.borderColor='rgba(244,63,94,.3)';this.style.background='rgba(244,63,94,.08)'"
+            onmouseout="this.style.color='#475569';this.style.borderColor='transparent';this.style.background='none'">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-        </button>`).join('');
+        </div>`).join('');
 
       prefillUploadStep(me);
       show('my-events');
@@ -804,7 +827,26 @@
       window.location.href = '/board';
     }
 
+    async function leaveEvent(eventId) {
+      if (!confirm('להסיר את האירוע מהרשימה שלך? כדי לחזור אליו תצטרך לאמת כרטיס מחדש.')) return;
+      try {
+        const res = await fetch(`/api/me/events/${eventId}`, { method: 'DELETE' });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || 'הסרת האירוע נכשלה.');
+        }
+        await handleAttendeeClick();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Where the upload step's back button returns to — it used to always go
+    // to the Google login step, even for a user who was already logged in.
+    let _uploadOrigin = 'landing';
+
     async function addNewEvent() {
+      _uploadOrigin = 'my-events';
       await loadEvents();
       show('user-upload');
     }
@@ -818,7 +860,13 @@
     async function handleAttendeeClick() {
       try {
         const meRes = await fetch('/api/me');
-        if (!meRes.ok) { show('user-login'); return; }
+        if (!meRes.ok) {
+          // Overwrite any stale 'organizer' intent left by an abandoned
+          // producer login, or the OAuth return would route to the producer flow.
+          sessionStorage.setItem('intent', 'attendee');
+          show('user-login');
+          return;
+        }
         const me = await meRes.json();
 
         const evRes = await fetch('/api/me/events');
@@ -827,11 +875,13 @@
         if (myEvents.length > 0) {
           renderMyEventsStep(me, myEvents);
         } else {
+          _uploadOrigin = 'landing';
           prefillUploadStep(me);
           await loadEvents();
           show('user-upload');
         }
       } catch {
+        sessionStorage.setItem('intent', 'attendee');
         show('user-login');
       }
     }

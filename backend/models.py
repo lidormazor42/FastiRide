@@ -29,7 +29,7 @@ class UserEvent(Base):
     validated_at = Column(DateTime, default=datetime.utcnow)
 
     user  = relationship("User", back_populates="validated_events")
-    event = relationship("Event")
+    event = relationship("Event", back_populates="user_events")
 
 
 class Event(Base):
@@ -50,6 +50,10 @@ class Event(Base):
     owner_phone = Column(String, nullable=True)
 
     rides = relationship("Ride", back_populates="event")
+    # Ticket-access rows die with the event — without this, deleting any event
+    # anyone validated (incl. its creator, who gets access on create) 500s on
+    # the user_events FK.
+    user_events = relationship("UserEvent", back_populates="event", cascade="all, delete-orphan")
 
 
 class Ride(Base):
@@ -73,6 +77,10 @@ class Ride(Base):
 
     event = relationship("Event", back_populates="rides")
     requests = relationship("RideRequest", back_populates="ride", cascade="all, delete-orphan")
+    # Same for chat — opening a ride's chat once was enough to make the
+    # driver's delete 500 on the chat_reads FK.
+    chat_messages = relationship("ChatMessage", cascade="all, delete-orphan")
+    chat_reads    = relationship("ChatRead", cascade="all, delete-orphan")
 
 
 class RideRequest(Base):
