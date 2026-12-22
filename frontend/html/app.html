@@ -675,7 +675,7 @@
          STEP 5 — Ticket upload
     ══════════════════════════════════════════ -->
     <div data-step="user-upload" style="display:none;">
-      <button onclick="show('user-login')"
+      <button onclick="show(_uploadOrigin)"
         style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:#475569;background:none;border:none;cursor:pointer;font-family:inherit;margin-bottom:2rem;padding:0;transition:color .2s;"
         onmouseover="this.style.color='#FF6655'" onmouseout="this.style.color='#475569'">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -841,7 +841,12 @@
       }
     }
 
+    // Where the upload step's back button returns to — it used to always go
+    // to the Google login step, even for a user who was already logged in.
+    let _uploadOrigin = 'landing';
+
     async function addNewEvent() {
+      _uploadOrigin = 'my-events';
       await loadEvents();
       show('user-upload');
     }
@@ -870,6 +875,7 @@
         if (myEvents.length > 0) {
           renderMyEventsStep(me, myEvents);
         } else {
+          _uploadOrigin = 'landing';
           prefillUploadStep(me);
           await loadEvents();
           show('user-upload');
